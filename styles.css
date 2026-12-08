@@ -185,6 +185,8 @@ a.topbar-btn { text-decoration: none; }
 .topbar-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 12px;
   flex-shrink: 0;
 }
@@ -198,6 +200,11 @@ a.topbar-btn { text-decoration: none; }
 }
 
 .topbar-links svg { flex-shrink: 0; }
+
+.topbar-btn.website-link {
+  white-space: nowrap;
+  letter-spacing: 0;
+}
 
 .topbar-new-badge {
   position: absolute;
