@@ -44,11 +44,19 @@
       <span>Guardado automático</span>
     </div>
 
+    <div class="topbar-links">
+    <a class="topbar-btn secondary instagram-link" href="https://www.instagram.com/faroluz.iluminacion/" target="_blank" rel="noopener noreferrer" title="Visitar Instagram oficial de Faroluz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      Visitar Instagram oficial
+      <span class="topbar-new-badge">NUEVO</span>
+    </a>
+
     <a class="topbar-btn secondary catalog-link" href="catalogo/Faroluz_2026.pdf" target="_blank" rel="noopener" title="Ver catalogo Faroluz 2026">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5z"/></svg>
       Ver catalogo 2026
-      <span class="catalog-new-badge">NUEVO</span>
+      <span class="topbar-new-badge">NUEVO</span>
     </a>
+    </div>
 
     <button class="topbar-btn secondary" onclick="App.nuevaCotizacion()" title="Nueva cotización">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
@@ -84,7 +92,7 @@
       <div class="quick-tabs">
         <div class="quick-tab active" data-tab="todos" onclick="App.switchTab('todos', this)">Todos</div>
         <div class="quick-tab" data-tab="recientes" onclick="App.switchTab('recientes', this)">Recientes</div>
-        <div class="quick-tab" data-tab="favoritos" onclick="App.switchTab('favoritos', this)">Favoritos</div>
+        <div class="quick-tab" data-tab="mas-vendidos" onclick="App.switchTab('mas-vendidos', this)">Más vendidos</div>
       </div>
 
       <!-- Buscador -->
@@ -438,6 +446,7 @@
 <script src="data/local-images-183.js?v=183-agosto-excel-fotos"></script>
 <script src="data/images.js?v=183-agosto-fotos-5"></script>
 <script src="data/products.js?v=183-agosto"></script>
+<script src="data/best-sellers.js"></script>
 
 <!-- ── APP ────────────────────────────────────────────────── -->
 <script src="modules/catalog.js"></script>

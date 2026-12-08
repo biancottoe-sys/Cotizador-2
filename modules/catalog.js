@@ -7,12 +7,10 @@ const Catalog = (() => {
   let _currentTab = 'todos';
   let _searchTerm = '';
   let _catFilter  = '';
-  let _favorites  = new Set();
   let _recientes  = [];
 
   function init(products) {
     _products = products || [];
-    _loadFavorites();
     _loadRecientes();
     _buildCatFilter();
     renderList();
@@ -20,10 +18,6 @@ const Catalog = (() => {
     if (badge) badge.textContent = _products.length;
   }
 
-  function _loadFavorites() {
-    try { const r = localStorage.getItem('fl_favorites'); if (r) _favorites = new Set(JSON.parse(r)); } catch(_) {}
-  }
-  function _saveFavorites() { localStorage.setItem('fl_favorites', JSON.stringify([..._favorites])); }
   function _loadRecientes() {
     try { const r = localStorage.getItem('fl_recientes'); if (r) _recientes = JSON.parse(r); } catch(_) {}
   }
@@ -33,13 +27,6 @@ const Catalog = (() => {
     _recientes = [codigo, ..._recientes.filter(c => c !== codigo)].slice(0,20);
     _saveRecientes();
   }
-  function toggleFavorite(codigo) {
-    if (_favorites.has(codigo)) { _favorites.delete(codigo); toast('Eliminado de favoritos','info'); }
-    else { _favorites.add(codigo); toast('Agregado a favoritos ★','success'); }
-    _saveFavorites();
-    renderList();
-  }
-
   function _normalize(str) {
     return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
   }
@@ -54,7 +41,7 @@ const Catalog = (() => {
     if (tab        !== undefined) _currentTab = tab;
     const terms = _normalize(_searchTerm).split(/\s+/).filter(Boolean);
     let base = _products;
-    if (_currentTab === 'favoritos') base = _products.filter(p => _favorites.has(p.codigo));
+    if (_currentTab === 'mas-vendidos') base = PRODUCTOS_MAS_VENDIDOS.map(c => _products.find(p => p.codigo === c)).filter(Boolean);
     else if (_currentTab === 'recientes') base = _recientes.map(c => _products.find(p => p.codigo===c)).filter(Boolean);
     if (_catFilter) base = base.filter(p => p.categoria === _catFilter);
     if (terms.length > 0) base = base.filter(p => _match(p, terms));
@@ -80,7 +67,7 @@ const Catalog = (() => {
     if (!container) return;
 
     if (items.length === 0) {
-      container.innerHTML = '<div class="empty-state" style="padding:40px 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><h3>Sin resultados</h3><p>'+(_currentTab==='favoritos'?'No tenés favoritos aún.<br>Clic derecho en un artículo.':'Intentá con otro término.')+'</p></div>';
+      container.innerHTML = '<div class="empty-state" style="padding:40px 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><h3>Sin resultados</h3><p>Intentá con otro término.</p></div>';
       return;
     }
 
@@ -88,10 +75,9 @@ const Catalog = (() => {
     const terms  = _normalize(_searchTerm).split(/\s+/).filter(Boolean);
 
     const html = toShow.map(p => {
-      const isFav = _favorites.has(p.codigo);
       const desc  = terms.length ? _highlight(esc(p.descripcion), terms) : esc(p.descripcion);
       const cod   = terms.length ? _highlight(esc(p.codigo), terms) : esc(p.codigo);
-      return `<div class="catalog-item${isFav?' favorite':''}" onclick="Quotation.addItem('${ea(p.codigo)}')" oncontextmenu="Catalog.toggleFavorite('${ea(p.codigo)}');return false;" title="${ea(p.descripcion)}">`
+      return `<div class="catalog-item" onclick="Quotation.addItem('${ea(p.codigo)}')" title="${ea(p.descripcion)}">`
         + _thumb(p)
         + `<span class="item-code" style="margin-top:0">${cod}</span>`
         + `<div class="item-info"><div class="item-desc">${desc}</div>${p.observaciones?'<div class="item-meta">'+esc(p.observaciones)+'</div>':''}<div class="item-meta" style="color:var(--verde-oscuro);opacity:.7;font-size:10px">${esc(p.categoria)}</div></div>`
@@ -120,5 +106,5 @@ const Catalog = (() => {
   function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ea(s)  { return String(s || '').replace(/'/g,"\\'"); }
 
-  return { init, filter, renderList, findByCode, getAll, toggleFavorite, addReciente };
+  return { init, filter, renderList, findByCode, getAll, addReciente };
 })();
