@@ -1,5 +1,5 @@
-// Faroluz Lista N.º 183 – Agosto 2026
-// 280 artículos | Generado automáticamente desde Lista 183 Agosto.xlsx
+// Faroluz Lista N.º 183 – Octubre 2026
+// 292 artículos | 291 verificados con Lista 183 Octubre.xlsx; 4211/G conservado del PDF.
 const PRODUCTOS_LISTA = [
   {
     "codigo": "0302/",
@@ -338,6 +338,13 @@ const PRODUCTOS_LISTA = [
     "observaciones": "Chapa de hierro"
   },
   {
+    "codigo": "514/",
+    "descripcion": "Aplique de embutir orientable para lámpara AR111",
+    "precio": 3585.0,
+    "categoria": "APLIQUES DE TECHO",
+    "observaciones": "Polipropileno Inyectado"
+  },
+  {
     "codigo": "9001/",
     "descripcion": "Araña 8 brazos",
     "precio": 82034.0,
@@ -548,6 +555,13 @@ const PRODUCTOS_LISTA = [
     "observaciones": "Caño de Acero"
   },
   {
+    "codigo": "5349/D",
+    "descripcion": "Lámpara de pie con media esfera de Ø400 mm desarmable",
+    "precio": 82067.0,
+    "categoria": "VELADORES / LÁMPARAS DE PIE",
+    "observaciones": "Caño de Acero"
+  },
+  {
     "codigo": "5350/",
     "descripcion": "Velador vintage combinación color",
     "precio": 25915.0,
@@ -565,6 +579,13 @@ const PRODUCTOS_LISTA = [
     "codigo": "5350/B",
     "descripcion": "Lámpara de pie vintage, alto 1600 mm",
     "precio": 71737.0,
+    "categoria": "VELADORES / LÁMPARAS DE PIE",
+    "observaciones": "Caño de Acero"
+  },
+  {
+    "codigo": "5350/C",
+    "descripcion": "Velador vintage, esfera de Ø210mm",
+    "precio": 27267.0,
     "categoria": "VELADORES / LÁMPARAS DE PIE",
     "observaciones": "Caño de Acero"
   },
@@ -614,6 +635,13 @@ const PRODUCTOS_LISTA = [
     "codigo": "4211/FC",
     "descripcion": "Aplique para pared con horquilla , cable velador ø 210 mm",
     "precio": 24523.0,
+    "categoria": "APLIQUES DE PARED",
+    "observaciones": "Chapa de Hierro"
+  },
+  {
+    "codigo": "4211/G",
+    "descripcion": "Aplique para pared con horquilla ø 80 mm",
+    "precio": 17537.0,
     "categoria": "APLIQUES DE PARED",
     "observaciones": "Chapa de Hierro"
   },
@@ -810,6 +838,13 @@ const PRODUCTOS_LISTA = [
     "codigo": "4323/",
     "descripcion": "Aplique apto pared y techo",
     "precio": 10260.0,
+    "categoria": "BIDIRECCIONALES /APLIQUES  POLIPROPILENO",
+    "observaciones": "Polipropileno Inyectado"
+  },
+  {
+    "codigo": "4324/",
+    "descripcion": "Aplique E27 para pared",
+    "precio": 12494,
     "categoria": "BIDIRECCIONALES /APLIQUES  POLIPROPILENO",
     "observaciones": "Polipropileno Inyectado"
   },
@@ -1934,6 +1969,55 @@ const PRODUCTOS_LISTA = [
     "observaciones": ""
   },
   {
+    "codigo": "8006/0",
+    "descripcion": "Columna base polipropileno, caño 3 1/2\"x  1 m ,caño 2” x 1  m. Altura final 2 m",
+    "precio": 97958,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8007/0",
+    "descripcion": "Columna base polipropileno, caño 3 1/2\"x  1 m ,caño 2” 1/2 x 2 m. Altura final 2 m",
+    "precio": 108541,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8036/A",
+    "descripcion": "Caño de hierro de 5\" 1 m, caño recto de 3½\". Altura total: 4 m",
+    "precio": 268090,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8037/",
+    "descripcion": "Columna de caño de hierro de 5\", con base de 1 m, tramo recto de 3½\" y curva adherida",
+    "precio": 335298,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8037/D",
+    "descripcion": "Columna de caño de hierro de 5\", con base de 1 m, tramo recto de 3½\" y curva doble adherida",
+    "precio": 426146,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8038/",
+    "descripcion": "Caño de hierro de 5\", base de 1 m, caño recto de 3½\"  travesaño",
+    "precio": 300859,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
+    "codigo": "8038/D",
+    "descripcion": "Caño de hierro de 5\", base de 1 m, caño recto de 3½\"  travesaño doble",
+    "precio": 332723,
+    "categoria": "COLUMNAS (FABRICACION A PEDIDO)",
+    "observaciones": ""
+  },
+  {
     "codigo": "8006/A",
     "descripcion": "Columna base polipropileno, caño 3 1/2\"x  1 m ,caño 2” x 1,5 m. Altura final 2,5 m",
     "precio": 105926.0,
@@ -1963,4 +2047,4 @@ const PRODUCTOS_LISTA = [
   }
 ];
 
-const LISTA_NOMBRE = "Lista N.º 183 – Agosto 2026";
+const LISTA_NOMBRE = "Lista N.º 183 – Octubre 2026";
